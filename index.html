@@ -7,6 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering math formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -116,8 +118,9 @@
                     </div>
                     <span class="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-300">Vĩ Mô Master</span>
                 </div>
-                <div class="flex gap-2 sm:gap-4">
+                <div class="flex gap-1 sm:gap-2">
                     <button onclick="switchTab('flashcards')" id="tab-flashcards" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30">Flashcards</button>
+                    <button onclick="switchTab('summary')" id="tab-summary" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-800">Cẩm Nang</button>
                     <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-800">Quiz Test</button>
                 </div>
             </div>
@@ -128,10 +131,10 @@
     <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         
         <!-- ================= FLASHCARD SECTION ================= -->
-        <section id="sec-flashcards" class="space-y-8 animate-fade-in">
+        <section id="sec-flashcards" class="space-y-8 animate-fade-in block">
             <div class="text-center space-y-4 mb-10">
                 <h1 class="text-3xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">Luyện Trí Nhớ Vĩ Mô</h1>
-                <p class="text-slate-400 max-w-2xl mx-auto">Nhấp vào thẻ để lật mặt sau. Ôn tập kỹ các thẻ này trước khi làm bài kiểm tra.</p>
+                <p class="text-slate-400 max-w-2xl mx-auto">Nhấp vào thẻ để lật mặt sau. Đã bổ sung chú thích cặn kẽ cho từng biến số trong công thức.</p>
                 
                 <div class="flex justify-center gap-2 mt-6">
                     <button onclick="filterCards('theory')" id="btn-theory" class="px-5 py-2 rounded-full text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600 hover:text-white">Lý Thuyết</button>
@@ -141,7 +144,7 @@
 
             <div class="flex flex-col items-center">
                 <!-- Flashcard Container -->
-                <div class="w-full max-w-2xl h-[350px] perspective-1000 cursor-pointer" onclick="flipCard()">
+                <div class="w-full max-w-2xl h-[420px] perspective-1000 cursor-pointer" onclick="flipCard()">
                     <div id="flashcard-el" class="flashcard w-full h-full">
                         <div class="flashcard-inner shadow-2xl rounded-2xl">
                             <!-- Front -->
@@ -151,9 +154,9 @@
                                 <h2 id="fc-front-text" class="text-2xl sm:text-3xl font-bold text-center leading-tight"></h2>
                             </div>
                             <!-- Back -->
-                            <div class="flashcard-back">
-                                <h3 class="text-blue-300 text-sm font-semibold uppercase tracking-wider mb-4">Giải nghĩa / Công thức</h3>
-                                <div id="fc-back-text" class="text-xl sm:text-2xl font-medium text-center leading-relaxed"></div>
+                            <div class="flashcard-back overflow-y-auto">
+                                <h3 class="text-blue-300 text-sm font-semibold uppercase tracking-wider mb-4 flex-shrink-0">Giải nghĩa / Công thức</h3>
+                                <div id="fc-back-text" class="w-full flex flex-col items-center justify-center"></div>
                             </div>
                         </div>
                     </div>
@@ -164,6 +167,32 @@
                     <button onclick="prevCard()" class="w-12 h-12 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-all focus:outline-none"><i class="fa-solid fa-arrow-left"></i></button>
                     <span class="text-slate-400 font-medium tracking-widest"><span id="fc-current">1</span> / <span id="fc-total">10</span></span>
                     <button onclick="nextCard()" class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-500 transition-all shadow-lg shadow-blue-500/30 focus:outline-none"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SUMMARY (CẨM NANG) SECTION ================= -->
+        <section id="sec-summary" class="hidden space-y-8 animate-fade-in">
+            <div class="text-center space-y-4 mb-10">
+                <h1 class="text-3xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400">Cẩm Nang Tổng Hợp</h1>
+                <p class="text-slate-400 max-w-2xl mx-auto">Toàn bộ kiến thức cốt lõi và công thức trọng tâm. Dùng để tra cứu nhanh trước khi thi.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Theory List -->
+                <div class="glass p-6 sm:p-8 rounded-2xl border border-slate-700">
+                    <h2 class="text-2xl font-bold text-blue-400 mb-6 flex items-center border-b border-slate-700 pb-4"><i class="fa-solid fa-brain mr-3"></i> Lý Thuyết Cốt Lõi</h2>
+                    <div id="summary-theory" class="space-y-6">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Formula List -->
+                <div class="glass p-6 sm:p-8 rounded-2xl border border-slate-700">
+                    <h2 class="text-2xl font-bold text-green-400 mb-6 flex items-center border-b border-slate-700 pb-4"><i class="fa-solid fa-calculator mr-3"></i> Công Thức Trọng Tâm</h2>
+                    <div id="summary-formula" class="space-y-6">
+                        <!-- Populated by JS -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -245,7 +274,7 @@
                             <i class="fa-solid fa-award text-4xl text-white"></i>
                         </div>
                         <h2 class="text-3xl font-bold mb-2">Hoàn Thành!</h2>
-                        <p class="text-slate-400 mb-8">Bạn đã xuất sắc vượt qua bài kiểm tra.</p>
+                        <p class="text-slate-400 mb-8">Bạn đã hoàn tất bài kiểm tra.</p>
                         
                         <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 mb-8">
                             <p class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-2">Điểm số của bạn</p>
@@ -264,48 +293,50 @@
 
     <!-- Data & Logic -->
     <script>
-        // --- DATA: FLASHCARDS ---
+        // --- DATA: FLASHCARDS & SUMMARY ---
         const flashcards = [
             // Lý thuyết
-            { type: 'theory', front: 'Định nghĩa GDP', back: 'Giá trị thị trường của tất cả hàng hóa & dịch vụ <b>cuối cùng</b> được sản xuất <b>trong một quốc gia</b> trong một thời kỳ.' },
-            { type: 'theory', front: 'Các thành phần của GDP', back: '<b>C</b> (Tiêu dùng) + <b>I</b> (Đầu tư) + <b>G</b> (Chi tiêu CP) + <b>NX</b> (Xuất khẩu ròng). <br><span class="text-sm text-blue-300 mt-2 block">*Lưu ý: G không bao gồm trợ cấp.</span>' },
-            { type: 'theory', front: 'Sự khác biệt giữa CPI và GDP Deflator', back: '<b>CPI</b> đo lường giá giỏ hàng của <b>người tiêu dùng</b> (gồm cả hàng nhập khẩu).<br><b>GDP Deflator</b> đo lường giá của toàn bộ hàng hóa sản xuất <b>trong nước</b>.' },
-            { type: 'theory', front: 'Hiệu suất giảm dần & Hiệu ứng đuổi kịp', back: 'Tăng thêm 1 đơn vị vốn thì sản lượng tăng thêm ngày càng ít đi. Do đó, các nước nghèo dễ tăng trưởng cực kỳ nhanh so với nước giàu (hiệu ứng đuổi kịp).' },
-            { type: 'theory', front: 'Tiết kiệm và Đầu tư (Kinh tế đóng)', back: 'Tổng Tiết kiệm quốc gia (S) luôn bằng Đầu tư (I). Mọi đồng tiết kiệm đều chuyển hóa thành đầu tư.' },
-            { type: 'theory', front: 'Thất nghiệp cọ xát (tạm thời)', back: 'Thời gian người lao động đang tìm kiếm công việc phù hợp nhất với kỹ năng và sở thích.' },
-            { type: 'theory', front: 'Thất nghiệp cơ cấu', back: 'Thiếu việc làm do tiền lương bị giữ cao hơn mức cân bằng (Luật lương tối thiểu, công đoàn, lương hiệu quả).' },
-            { type: 'theory', front: 'Quá trình tạo tiền của NHTM', back: 'Phụ thuộc vào <b>tỷ lệ dự trữ bắt buộc</b>. Một đồng tiền cơ sở có thể tạo ra lượng cung tiền MS gấp $m$ lần do vòng lặp cho vay.' },
-            { type: 'theory', front: 'Thuyết số lượng tiền tệ', back: 'Tăng cung tiền trong dài hạn chỉ làm <b>tăng mức giá chung (lạm phát)</b>, hoàn toàn không ảnh hưởng đến biến số thực (Sản lượng, Việc làm).' },
-            { type: 'theory', front: 'Ngang bằng sức mua (PPP)', back: '1 đơn vị tiền tệ phải mua được lượng hàng hóa như nhau ở mọi quốc gia. Tỷ giá danh nghĩa tự điều chỉnh để tỷ giá thực tế tiến về 1.' },
-            { type: 'theory', front: '3 Hiệu ứng làm đường AD dốc xuống', back: 'Hiệu ứng của cải (C), Hiệu ứng lãi suất (I), Hiệu ứng tỷ giá hối đoái (NX).' },
-            { type: 'theory', front: 'Đường Tổng cung dài hạn (LRAS)', back: 'Thẳng đứng tại mức sản lượng tiềm năng. Phụ thuộc vào Vốn, Lao động, Công nghệ; KHÔNG phụ thuộc vào mức giá.' },
-            { type: 'theory', front: 'Hiệu ứng lấn át (Crowding-out)', back: 'Chính phủ tăng chi tiêu &rarr; Lãi suất tăng &rarr; Kìm hãm đầu tư tư nhân (I giảm), làm triệt tiêu bớt tác động mở rộng ban đầu.' },
+            { type: 'theory', front: 'Định nghĩa GDP', back: 'Giá trị thị trường của tất cả hàng hóa & dịch vụ <b>cuối cùng</b> được sản xuất <b>trong một quốc gia</b> trong một thời kỳ nhất định.' },
+            { type: 'theory', front: 'Các thành phần của GDP', back: '<b>C</b> (Tiêu dùng) + <b>I</b> (Đầu tư) + <b>G</b> (Chi tiêu Chính phủ) + <b>NX</b> (Xuất khẩu ròng). <br><br><span class="text-sm text-blue-300 italic">*Lưu ý: G không bao gồm các khoản trợ cấp chuyển giao thu nhập vì không tạo ra hàng hóa/dịch vụ mới.</span>' },
+            { type: 'theory', front: 'Sự khác biệt giữa CPI và GDP Deflator', back: '<b>CPI</b> đo lường giá của một giỏ hàng cố định đại diện cho <b>người tiêu dùng</b> (bao gồm cả hàng nhập khẩu).<br><br><b>GDP Deflator</b> đo lường giá của toàn bộ hàng hóa sản xuất <b>trong nước</b> (không bao gồm hàng nhập khẩu).' },
+            { type: 'theory', front: 'Hiệu suất giảm dần & Hiệu ứng đuổi kịp', back: '<b>Hiệu suất giảm dần:</b> Khi tăng thêm 1 đơn vị vốn, sản lượng tăng thêm ngày càng ít đi.<br><br><b>Hiệu ứng đuổi kịp:</b> Do hiệu suất giảm dần, các nước nghèo (vốn ít) dễ tăng trưởng cực kỳ nhanh khi được bổ sung vốn so với nước giàu.' },
+            { type: 'theory', front: 'Tiết kiệm và Đầu tư (Kinh tế đóng)', back: 'Tổng Tiết kiệm quốc gia (S) luôn bằng với Đầu tư (I). Mọi đồng tiền không tiêu dùng của xã hội sẽ chảy vào hệ thống tài chính và chuyển hóa thành vốn đầu tư.' },
+            { type: 'theory', front: 'Thất nghiệp cọ xát (tạm thời)', back: 'Là khoảng thời gian tự nhiên người lao động đang tìm kiếm công việc phù hợp nhất với kỹ năng và sở thích của bản thân.' },
+            { type: 'theory', front: 'Thất nghiệp cơ cấu', back: 'Xảy ra khi thiếu việc làm do tiền lương bị giữ ở mức cao hơn mức cân bằng cung-cầu (do Luật lương tối thiểu, sức ép công đoàn, hoặc chính sách lương hiệu quả của doanh nghiệp).' },
+            { type: 'theory', front: 'Quá trình tạo tiền của NHTM', back: 'Ngân hàng Thương Mại (NHTM) chỉ giữ lại một phần tiền gửi làm <b>dự trữ bắt buộc</b>, phần còn lại đem cho vay. Vòng lặp gửi-vay này tạo ra lượng cung tiền MS gấp $m$ lần lượng tiền cơ sở ban đầu.' },
+            { type: 'theory', front: 'Thuyết số lượng tiền tệ & Sự trung lập của tiền', back: 'Trong dài hạn, sự gia tăng cung tiền chỉ làm <b>tăng mức giá chung (lạm phát)</b>. Tiền có tính <b>trung lập</b>, hoàn toàn không ảnh hưởng đến các biến số thực (Sản lượng thực, Tỷ lệ thất nghiệp tự nhiên).' },
+            { type: 'theory', front: 'Ngang bằng sức mua (PPP)', back: 'Quy luật một giá cho rằng 1 đơn vị tiền tệ phải mua được lượng hàng hóa như nhau ở mọi quốc gia. Tỷ giá danh nghĩa sẽ tự điều chỉnh để tỷ giá thực tế luôn tiến về 1.' },
+            { type: 'theory', front: '3 Hiệu ứng làm đường AD dốc xuống', back: '1. <b>Hiệu ứng của cải</b> (Giá giảm &rarr; Cảm thấy giàu hơn &rarr; Tăng tiêu dùng C).<br>2. <b>Hiệu ứng lãi suất</b> (Giá giảm &rarr; Lãi suất giảm &rarr; Tăng đầu tư I).<br>3. <b>Hiệu ứng tỷ giá hối đoái</b> (Giá giảm &rarr; Tiền mất giá &rarr; Kích thích xuất khẩu ròng NX).' },
+            { type: 'theory', front: 'Đường Tổng cung dài hạn (LRAS)', back: 'Là đường thẳng đứng tại mức sản lượng tiềm năng. Sản lượng dài hạn chỉ phụ thuộc vào Vốn, Lao động, Công nghệ, Tài nguyên; KHÔNG bị ảnh hưởng bởi mức giá.' },
+            { type: 'theory', front: 'Hiệu ứng lấn át (Crowding-out)', back: 'Khi Chính phủ thâm hụt ngân sách (tăng chi tiêu hoặc giảm thuế), họ phải đi vay tiền làm tăng lãi suất. Lãi suất cao kìm hãm đầu tư của khối tư nhân (I giảm), triệt tiêu bớt tác động mở rộng tổng cầu ban đầu.' },
             
-            // Công thức
-            { type: 'formula', front: 'GDP theo phương pháp chi tiêu', back: '<span class="math-font text-3xl">Y = C + I + G + NX</span>' },
-            { type: 'formula', front: 'Chỉ số khử lạm phát (D)', back: '<span class="math-font text-3xl">D = (GDP_n / GDP_r) &times; 100</span>' },
-            { type: 'formula', front: 'Tỷ lệ lạm phát năm sau (\u03C0)', back: '<span class="math-font text-2xl">\u03C0_t = [(D_t - D_{t-1}) / D_{t-1}] &times; 100%</span>' },
-            { type: 'formula', front: 'Chỉ số giá tiêu dùng (CPI)', back: '<span class="math-font text-xl">CPI = (Chi phí giỏ hàng năm nay / ... năm gốc) &times; 100</span>' },
-            { type: 'formula', front: 'Lãi suất thực tế (r)', back: '<span class="math-font text-3xl">r = i - \u03C0</span><br><span class="text-sm mt-2 block">(Lãi suất danh nghĩa - Lạm phát)</span>' },
-            { type: 'formula', front: 'Tiết kiệm quốc gia (S)', back: '<span class="math-font text-2xl">S = (Y - T - C) + (T - G)</span>' },
-            { type: 'formula', front: 'Giá trị hiện tại (PV)', back: '<span class="math-font text-3xl">PV = X / (1 + r)^n</span>' },
-            { type: 'formula', front: 'Lực lượng lao động (L)', back: '<span class="math-font text-3xl">L = E + U</span><br><span class="text-sm mt-2 block">(Người có việc + Người thất nghiệp)</span>' },
-            { type: 'formula', front: 'Số nhân tiền (m)', back: '<span class="math-font text-3xl">m = 1 / R</span><br><span class="text-sm mt-2 block">(R: tỷ lệ dự trữ bắt buộc)</span>' },
-            { type: 'formula', front: 'Phương trình số lượng tiền', back: '<span class="math-font text-3xl">M &times; V = P &times; Y</span>' },
-            { type: 'formula', front: 'Tỷ giá hối đoái thực tế (E)', back: '<span class="math-font text-3xl">E = (e &times; P) / P^*</span>' },
-            { type: 'formula', front: 'Đồng nhất thức KT mở', back: '<span class="math-font text-2xl">S = I + NCO</span><br><span class="math-font text-2xl mt-2 block">NCO = NX</span>' },
-            { type: 'formula', front: 'Số nhân chi tiêu (k)', back: '<span class="math-font text-3xl">k = 1 / (1 - MPC)</span>' }
+            // Công thức (Updated with formula string, notes, and unit)
+            { type: 'formula', front: 'GDP theo phương pháp chi tiêu', formula: '$$Y = C + I + G + NX$$', notes: '<b>Y:</b> Tổng sản phẩm quốc nội (GDP)<br><b>C:</b> Tiêu dùng của hộ gia đình<br><b>I:</b> Đầu tư của doanh nghiệp<br><b>G:</b> Chi tiêu Chính phủ<br><b>NX:</b> Xuất khẩu ròng (Xuất khẩu - Nhập khẩu)', unit: 'Đơn vị Tiền tệ' },
+            { type: 'formula', front: 'GDP thực tế ($GDP_r$)', formula: '$$GDP_r = \\sum (P_{năm\\ gốc} \\times Q_{hiện\\ tại})$$', notes: '<b>P_năm gốc:</b> Mức giá của hàng hóa được cố định ở năm gốc<br><b>Q_hiện tại:</b> Sản lượng thực tế sản xuất ra ở năm hiện tại', unit: 'Đơn vị Tiền tệ' },
+            { type: 'formula', front: 'Chỉ số khử lạm phát (D)', formula: '$$D = \\frac{GDP_n}{GDP_r} \\times 100$$', notes: '<b>GDP_n:</b> GDP danh nghĩa (tính theo giá hiện tại)<br><b>GDP_r:</b> GDP thực tế (tính theo giá năm gốc cố định)', unit: 'Chỉ số' },
+            { type: 'formula', front: 'Tỷ lệ lạm phát năm sau (\\(\\pi\\))', formula: '$$\\pi_t = \\frac{D_t - D_{t-1}}{D_{t-1}} \\times 100\\%$$', notes: '<b>\\(\\pi_t\\):</b> Tỷ lệ lạm phát năm nay (t)<br><b>D_t:</b> Chỉ số khử GDP năm nay<br><b>D_{t-1}:</b> Chỉ số khử GDP năm trước', unit: '%' },
+            { type: 'formula', front: 'Chỉ số giá tiêu dùng (CPI)', formula: '$$CPI_t = \\frac{\\text{Chi phí giỏ hàng năm nay}}{\\text{Chi phí giỏ hàng năm gốc}} \\times 100$$', notes: 'Sử dụng một giỏ hàng tiêu dùng cố định qua các năm để so sánh mức chi phí sinh hoạt.', unit: 'Chỉ số' },
+            { type: 'formula', front: 'Lãi suất thực tế (r)', formula: '$$r = i - \\pi$$', notes: '<b>r:</b> Lãi suất thực tế (Sức mua thực sự tăng lên)<br><b>i:</b> Lãi suất danh nghĩa (Lãi suất niêm yết tại ngân hàng)<br><b>\\(\\pi\\):</b> Tỷ lệ lạm phát', unit: '%' },
+            { type: 'formula', front: 'Tiết kiệm quốc gia (S)', formula: '$$S = (Y - T - C) + (T - G)$$', notes: '<b>(Y - T - C):</b> Tiết kiệm tư nhân (Thu nhập - Thuế - Tiêu dùng)<br><b>(T - G):</b> Tiết kiệm chính phủ (Thuế - Chi tiêu)<br>Trong nền kinh tế đóng, ta luôn có: <b>S = I</b>', unit: 'Đơn vị Tiền tệ' },
+            { type: 'formula', front: 'Giá trị hiện tại (PV)', formula: '$$PV = \\frac{X}{(1 + r)^n}$$', notes: '<b>PV:</b> Giá trị hiện tại (Present Value)<br><b>X:</b> Số tiền nhận được trong tương lai<br><b>r:</b> Lãi suất thực tế<br><b>n:</b> Số năm chờ đợi', unit: 'Đơn vị Tiền tệ' },
+            { type: 'formula', front: 'Lực lượng lao động (L)', formula: '$$L = E + U$$', notes: '<b>L:</b> Lực lượng lao động<br><b>E:</b> Số người đang có việc làm (Employed)<br><b>U:</b> Số người đang thất nghiệp (Unemployed)', unit: 'Người' },
+            { type: 'formula', front: 'Tỷ lệ tham gia LLLĐ', formula: '$$\\text{Tỷ lệ} = \\frac{L}{\\text{Dân số trưởng thành}} \\times 100\\%$$', notes: '<b>L:</b> Lực lượng lao động<br><b>Dân số trưởng thành:</b> Dân số từ 15 tuổi trở lên (bao gồm cả người không muốn làm việc).', unit: '%' },
+            { type: 'formula', front: 'Số nhân tiền (m)', formula: '$$m = \\frac{1}{R}$$', notes: '<b>m:</b> Số nhân tiền (Hệ số tạo tiền)<br><b>R:</b> Tỷ lệ dự trữ bắt buộc do Ngân hàng Trung ương quy định đối với các Ngân hàng thương mại.', unit: 'Lần' },
+            { type: 'formula', front: 'Phương trình số lượng tiền', formula: '$$M \\times V = P \\times Y$$', notes: '<b>M:</b> Cung tiền trong nền kinh tế<br><b>V:</b> Tốc độ chu chuyển của tiền<br><b>P:</b> Mức giá chung<br><b>Y:</b> Sản lượng thực tế', unit: 'Đẳng thức' },
+            { type: 'formula', front: 'Tỷ giá hối đoái thực tế (E)', formula: '$$E = \\frac{e \\times P}{P^*}$$', notes: '<b>E:</b> Tỷ giá hối đoái thực tế (So sánh sức cạnh tranh hàng hóa)<br><b>e:</b> Tỷ giá hối đoái danh nghĩa<br><b>P:</b> Mức giá hàng hóa trong nước<br><b>P^*:</b> Mức giá hàng hóa nước ngoài', unit: 'Chỉ số' },
+            { type: 'formula', front: 'Đồng nhất thức KT mở', formula: '$$S = I + NCO \\quad \\text{và} \\quad NCO = NX$$', notes: '<b>S:</b> Tiết kiệm quốc gia<br><b>I:</b> Đầu tư trong nước<br><b>NCO:</b> Dòng vốn ra ròng (Mua tài sản nước ngoài)<br><b>NX:</b> Xuất khẩu ròng', unit: 'Đơn vị Tiền tệ' },
+            { type: 'formula', front: 'Số nhân chi tiêu (k)', formula: '$$k = \\frac{1}{1 - MPC}$$', notes: '<b>k:</b> Số nhân chi tiêu<br><b>MPC:</b> Khuynh hướng tiêu dùng biên (Tỷ lệ phần thu nhập tăng thêm được dùng để tiêu dùng).', unit: 'Lần' }
         ];
 
         // --- DATA: QUIZZES ---
         const quizzes = {
             1: [
                 { type: 'theory', q: "Khoản chi tiêu nào sau đây KHÔNG được tính vào G (Chi tiêu chính phủ) khi tính GDP?", opts: ["Chi mua vũ khí quân sự.", "Chi trả tiền lương cho công chức nhà nước.", "Chi trả trợ cấp thất nghiệp cho người dân.", "Chi xây dựng đường xá, trường học."], ans: 2, exp: "Trợ cấp thất nghiệp là khoản chuyển giao thu nhập, không tạo ra hàng hóa mới." },
-                { type: 'formula', q: "Công thức tính Tỷ lệ lạm phát năm t dựa vào chỉ số khử lạm phát GDP (D) là:", opts: ["\u03C0_t = (D_t / D_{t-1}) \u00D7 100%", "\u03C0_t = [(D_t - D_{t-1}) / D_{t-1}] \u00D7 100%", "\u03C0_t = [(D_t - D_{t-1}) / D_t] \u00D7 100%", "\u03C0_t = (D_{t-1} / D_t) \u00D7 100%"], ans: 1 },
+                { type: 'formula', q: "Công thức tính Tỷ lệ lạm phát năm t dựa vào chỉ số khử lạm phát GDP (D) là:", opts: ["\\(\\pi_t = (D_t / D_{t-1}) \\times 100\\%\\)", "\\(\\pi_t = [(D_t - D_{t-1}) / D_{t-1}] \\times 100\\%\\)", "\\(\\pi_t = [(D_t - D_{t-1}) / D_t] \\times 100\\%\\)", "\\(\\pi_t = (D_{t-1} / D_t) \\times 100\\%\\)"], ans: 1 },
                 { type: 'theory', q: "Theo hiện tượng 'hiệu ứng đuổi kịp' (catch-up effect), điều gì sẽ xảy ra?", opts: ["Các nước giàu sẽ luôn có tốc độ tăng trưởng cao hơn nước nghèo.", "Các nước nghèo khi được bổ sung cùng một lượng vốn sẽ có tốc độ tăng trưởng nhanh hơn nước giàu.", "Nước nghèo không bao giờ đuổi kịp nước giàu do thiếu công nghệ.", "Hiệu suất của vốn ngày càng tăng lên khi quốc gia càng giàu."], ans: 1 },
                 { type: 'formula', q: "Đồng nhất thức thể hiện Tiết kiệm quốc gia (S) trong nền kinh tế đóng là biểu thức nào dưới đây?", opts: ["S = (Y - T - C) + (T - G)", "S = I + NCO", "S = Y - C - I - NX", "S = Y - C - NX"], ans: 0 },
                 { type: 'theory', q: "Sự lấn át (Crowding-out effect) trên thị trường vốn vay xảy ra khi nào?", opts: ["Chính phủ thặng dư ngân sách làm giảm lãi suất.", "Doanh nghiệp tư nhân tăng đầu tư quá mức.", "Chính phủ thâm hụt ngân sách, phải đi vay vốn làm lãi suất tăng, kìm hãm đầu tư tư nhân.", "Ngân hàng trung ương tăng cung tiền làm lãi suất giảm mạnh."], ans: 2 },
-                { type: 'formula', q: "Giá trị quy đổi của số tiền ở năm T về 'số đô la hôm nay' để hiệu chỉnh lạm phát được tính bằng công thức:", opts: ["V_today = V_year_T \u00D7 (CPI_today / CPI_year_T)", "V_today = V_year_T / (CPI_today \u00D7 CPI_year_T)", "V_today = V_year_T \u00D7 (CPI_year_T / CPI_today)", "V_today = V_year_T \u00D7 (1 + \u03C0)^n"], ans: 0 },
+                { type: 'formula', q: "Giá trị quy đổi của số tiền ở năm T về 'số đô la hôm nay' để hiệu chỉnh lạm phát được tính bằng công thức:", opts: ["\\(V_{today} = V_{year\\_T} \\times (CPI_{today} / CPI_{year\\_T})\\)", "\\(V_{today} = V_{year\\_T} / (CPI_{today} \\times CPI_{year\\_T})\\)", "\\(V_{today} = V_{year\\_T} \\times (CPI_{year\\_T} / CPI_{today})\\)", "\\(V_{today} = V_{year\\_T} \\times (1 + \\pi)^n\\)"], ans: 0 },
                 { type: 'theory', q: "Loại thất nghiệp nào sau đây xảy ra do người lao động cần thời gian để tìm kiếm công việc phù hợp nhất với kỹ năng và sở thích của mình?", opts: ["Thất nghiệp cơ cấu.", "Thất nghiệp chu kỳ.", "Thất nghiệp cọ xát (tạm thời).", "Thất nghiệp ẩn."], ans: 2 },
                 { type: 'formula', q: "Tỷ lệ tham gia lực lượng lao động được tính bằng công thức nào?", opts: ["(U / L) \u00D7 100%", "(E / Dân số trưởng thành) \u00D7 100%", "(U / Dân số trưởng thành) \u00D7 100%", "(L / Dân số trưởng thành) \u00D7 100%"], ans: 3 },
                 { type: 'theory', q: "Chức năng nào sau đây KHÔNG phải là một trong 3 chức năng cơ bản của tiền tệ?", opts: ["Phương tiện trao đổi.", "Đơn vị hạch toán.", "Công cụ điều tiết tỷ giá.", "Phương tiện lưu trữ giá trị."], ans: 2 },
@@ -340,16 +371,46 @@
         // TAB SWITCHING
         function switchTab(tab) {
             document.getElementById('sec-flashcards').classList.add('hidden');
+            document.getElementById('sec-flashcards').classList.remove('block');
+            document.getElementById('sec-summary').classList.add('hidden');
             document.getElementById('sec-quiz').classList.add('hidden');
-            document.getElementById('tab-flashcards').className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-800';
-            document.getElementById('tab-quiz').className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+            
+            ['flashcards', 'summary', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+            });
 
-            document.getElementById(`sec-${tab}`).classList.remove('hidden');
-            if(tab === 'flashcards') {
-                document.getElementById('tab-flashcards').className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30';
-            } else {
-                document.getElementById('tab-quiz').className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30';
-            }
+            const targetSection = document.getElementById(`sec-${tab}`);
+            targetSection.classList.remove('hidden');
+            if(tab === 'flashcards') targetSection.classList.add('block');
+
+            document.getElementById(`tab-${tab}`).className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30';
+        }
+
+        // INIT SUMMARY TAB
+        function initSummary() {
+            const theoryDiv = document.getElementById('summary-theory');
+            const formulaDiv = document.getElementById('summary-formula');
+            
+            flashcards.forEach(card => {
+                const item = document.createElement('div');
+                item.className = 'p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-slate-500 transition-colors';
+                
+                if (card.type === 'theory') {
+                    item.innerHTML = `
+                        <h3 class="font-bold text-lg text-blue-300 mb-2">${card.front}</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">${card.back}</p>
+                    `;
+                    theoryDiv.appendChild(item);
+                } else {
+                    item.innerHTML = `
+                        <h3 class="font-bold text-lg text-green-300 mb-3">${card.front}</h3>
+                        <div class="p-3 bg-slate-900 rounded-lg mb-3 overflow-x-auto text-center">${card.formula}</div>
+                        <div class="text-sm text-slate-300 border-l-2 border-green-500/50 pl-3 leading-relaxed">${card.notes}</div>
+                        <div class="mt-3 text-xs font-semibold uppercase text-slate-500 tracking-wider">Đơn vị: <span class="text-green-400">${card.unit}</span></div>
+                    `;
+                    formulaDiv.appendChild(item);
+                }
+            });
         }
 
         // FLASHCARDS LOGIC
@@ -361,11 +422,11 @@
             cardIdx = 0;
             
             document.getElementById('btn-theory').className = type === 'theory' 
-                ? 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30'
+                ? 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.2)]'
                 : 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:bg-indigo-600 hover:text-white';
             
             document.getElementById('btn-formula').className = type === 'formula'
-                ? 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-blue-600/20 text-blue-400 border border-blue-500/30'
+                ? 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-green-600/20 text-green-400 border border-green-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]'
                 : 'px-5 py-2 rounded-full text-sm font-semibold transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:bg-indigo-600 hover:text-white';
             
             updateCard();
@@ -376,7 +437,17 @@
             setTimeout(() => {
                 const card = currentCards[cardIdx];
                 document.getElementById('fc-front-text').innerHTML = card.front;
-                document.getElementById('fc-back-text').innerHTML = card.back;
+                
+                const backTextEl = document.getElementById('fc-back-text');
+                if (card.type === 'theory') {
+                    backTextEl.innerHTML = `<div class="text-xl sm:text-2xl font-medium text-center leading-relaxed">${card.back}</div>`;
+                } else {
+                    backTextEl.innerHTML = `
+                        <div class="w-full text-center mb-6 p-4 bg-indigo-900/40 rounded-xl border border-indigo-500/30">${card.formula}</div>
+                        <div class="w-full text-sm text-left text-blue-100 border-t border-blue-500/30 pt-4 leading-relaxed">${card.notes}</div>
+                        <div class="w-full mt-4 text-[10px] uppercase font-bold text-green-400 tracking-widest text-left">Đơn vị đo: ${card.unit}</div>
+                    `;
+                }
                 
                 const typeEl = document.getElementById('fc-type');
                 typeEl.innerText = card.type === 'theory' ? '🧠 Lý Thuyết' : '🧮 Công Thức';
@@ -386,7 +457,12 @@
 
                 document.getElementById('fc-current').innerText = cardIdx + 1;
                 document.getElementById('fc-total').innerText = currentCards.length;
-            }, 150); // wait for flip animation if any
+
+                // Re-render MathJax if present
+                if(window.MathJax) {
+                    MathJax.typesetPromise([document.getElementById('fc-back-text')]);
+                }
+            }, 150); // wait for flip animation
         }
 
         function flipCard() {
@@ -429,7 +505,7 @@
             document.getElementById('q-progress').style.width = `${((qIdx + 1) / currentQuiz.length) * 100}%`;
             
             const q = currentQuiz[qIdx];
-            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-text').innerHTML = q.q;
             
             const typeBadge = document.getElementById('q-type-badge');
             if(q.type === 'theory') {
@@ -455,6 +531,8 @@
                 `;
                 optsContainer.appendChild(btn);
             });
+
+            if(window.MathJax) MathJax.typesetPromise([document.getElementById('q-active-container') || document.body]);
         }
 
         function selectOption(selectedIdx) {
@@ -514,7 +592,8 @@
 
         // Init
         window.onload = () => {
-            updateCard();
+            initSummary();
+            filterCards('theory'); // Initial render
         };
 
     </script>
